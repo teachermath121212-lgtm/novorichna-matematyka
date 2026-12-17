@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новорічна математична лабораторія</title>
+<style>
+:root{--bg:#071526;--panel:#10283b;--panel2:#15364b;--gold:#ffd166;--mint:#5ee0bd;--ice:#a9e7ff;--pink:#ff8fab;--text:#f4f8fb;--muted:#b4c9d8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#19445a 0,#0b2033 42%,#061321 100%);min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.1}}
+header{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid #ffffff20;background:#061321bb;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:34px;filter:drop-shadow(0 0 12px #ffd16688)}
+.brand h1{font-size:clamp(18px,2.5vw,27px);margin:0;letter-spacing:.3px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.pill{padding:9px 13px;border:1px solid #ffffff25;border-radius:30px;background:#10283b;color:var(--ice);font-weight:700;font-size:13px}
+main{position:relative;z-index:1;max-width:1250px;margin:auto;padding:26px 18px 50px}
+.hero{text-align:center;margin:8px auto 24px;max-width:760px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+.hero h2{font-size:clamp(27px,4vw,43px);margin:8px 0;background:linear-gradient(90deg,#fff,var(--gold),#b8f4e5);background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0;line-height:1.5}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(145deg,#143249ed,#0c2235f2);border:1px solid #a9e7ff2c;border-radius:22px;box-shadow:0 18px 50px #0005;overflow:hidden}
+.panel-head{padding:17px 20px;border-bottom:1px solid #ffffff16;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h3{margin:0;font-size:16px}.small{font-size:12px;color:var(--muted)}
+.lab{padding:20px;min-height:430px;position:relative;background:radial-gradient(ellipse at 50% 75%,#1a5361 0,#102f43 42%,transparent 75%)}
+.lab-scene{display:flex;align-items:center;justify-content:center;gap:20px;min-height:290px;flex-wrap:wrap}
+.tree-wrap{width:min(270px,65vw);position:relative;text-align:center;filter:drop-shadow(0 0 24px #54d8b455)}
+.tree{font-size:210px;line-height:1;display:block;filter:drop-shadow(0 0 9px #65d6a655)}
+.star{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:38px;color:var(--gold);text-shadow:0 0 18px #ffd166}
+.ornaments{position:absolute;inset:25% 17% 12%;pointer-events:none;font-size:22px;display:flex;justify-content:space-around;flex-direction:column}
+.ornaments span{display:flex;justify-content:space-around;filter:drop-shadow(0 0 8px #fff)}
+.tree-caption{color:#d5edf4;font-size:12px;margin-top:4px}
+.machine{max-width:260px;text-align:center;padding:18px;border-radius:18px;background:#071a2bbd;border:1px solid #ffffff20}
+.machine .icon{font-size:42px}.machine h4{margin:6px 0;color:var(--gold)}.machine p{font-size:13px;color:var(--muted);line-height:1.45;margin:0}
+.progress-area{margin-top:14px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}.bar{height:9px;background:#071725;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));border-radius:20px;transition:width .35s}
+.question{padding:20px}.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tag{font-size:11px;font-weight:800;letter-spacing:.5px;color:#071a28;background:var(--ice);padding:6px 10px;border-radius:20px}.qnum{font-size:12px;color:var(--muted)}
+.question h3{font-size:20px;line-height:1.45;margin:10px 0 18px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#0b2032;border:1px solid #ffffff24;color:var(--text);padding:13px 14px;border-radius:13px;text-align:left;font-size:15px;cursor:pointer;transition:.18s}
+.answer:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px);background:#17394d}
+.answer:disabled{cursor:default;opacity:.85}.answer.correct{border-color:var(--mint);background:#155346}.answer.wrong{border-color:var(--pink);background:#542b40}
+.feedback{min-height:45px;padding:10px 12px;margin-top:14px;border-radius:12px;background:#071a28;color:var(--muted);font-size:13px;line-height:1.45}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:13px}
+button.primary,button.secondary{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(100deg,#ffd166,#ffb938);color:#34220a;box-shadow:0 6px 20px #ffbd4c30}.secondary{background:#19384d;color:var(--ice);border:1px solid #a9e7ff38!important}
+button:disabled{opacity:.45;cursor:not-allowed}
+.side{display:grid;gap:16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.stat{background:#071b2b;border:1px solid #ffffff15;border-radius:14px;padding:13px}.stat strong{display:block;color:var(--gold);font-size:24px}.stat span{font-size:11px;color:var(--muted)}
+.categories{padding:16px;display:grid;gap:8px}.cat{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#071b2b;border:1px solid #ffffff13;color:var(--text);font-size:13px}
+.cat b{color:var(--mint);font-size:12px}
+.tip{padding:16px;color:var(--muted);font-size:13px;line-height:1.5}.tip strong{color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;padding:10px 18px 28px;color:#7f9caf;font-size:11px}
+.modal{position:fixed;inset:0;background:#020a12cc;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.modal-card{max-width:440px;width:100%;background:#102b40;border:1px solid #ffd16666;border-radius:22px;padding:26px;text-align:center;box-shadow:0 20px 80px #0009}.modal-card .big{font-size:54px}.modal-card h2{color:var(--gold);margin:8px}.modal-card p{color:var(--muted);line-height:1.5}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.lab{min-height:360px}.side{grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}
+@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.pills{justify-content:flex-start}.answers{grid-template-columns:1fr}.side{grid-template-columns:1fr}.side .panel:last-child{grid-column:auto}.tree{font-size:170px}.lab-scene{gap:5px}.machine{max-width:220px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header>
+  <div class="brand"><div class="logo">🎄</div><div><h1>Новорічна математична лабораторія</h1><p>Зимова місія для допитливих умів · 10–11 класи</p></div></div>
+  <div class="pills"><div class="pill">⭐ Рахунок: <span id="scoreTop">0</span></div><div class="pill">🎁 Подарунки: <span id="giftsTop">0</span></div></div>
+</header>
+<main>
+  <section class="hero"><div class="eyebrow">❄ Святкова математична місія ❄</div><h2>Запусти магію математики!</h2><p>Розв'язуй завдання з різних розділів математики, заробляй зірки та відкривай святкові прикраси для лабораторної ялинки.</p></section>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><h3>🔬 Центральна лабораторія</h3><span class="small" id="levelLabel">Рівень 1 · Дослідник</span></div>
+      <div class="lab">
+        <div class="lab-scene">
+          <div class="tree-wrap"><div class="star">★</div><span class="tree">🎄</span><div class="ornaments" id="ornaments"><span>🔴 🟡</span><span>🔵 🟣</span><span>🟠 💚</span></div><div class="tree-caption">Твоя ялинка математичних перемог</div></div>
+          <div class="machine"><div class="icon">🧪</div><h4>Генератор завдань</h4><p>Кожна правильна відповідь заряджає лабораторію святковою енергією!</p></div>
+        </div>
+        <div class="progress-area"><div class="progress-label"><span>Заряд лабораторії</span><strong id="progressText">0 / 10 зірок</strong></div><div class="bar"><span id="progressBar"></span></div></div>
+      </div>
+      <div class="question">
+        <div class="qtop"><span class="tag" id="categoryTag">АЛГЕБРА</span><span class="qnum" id="questionNum">Завдання 1 із 10</span></div>
+        <h3 id="questionText">Завантаження завдання…</h3>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" aria-live="polite">Обери правильну відповідь. У тебе все вийде!</div>
+        <div class="actions"><button class="secondary" id="hintBtn">💡 Підказка</button><button class="primary" id="nextBtn" disabled>Наступне завдання →</button></div>
+      </div>
+    </section>
+    <aside class="side">
+      <section class="panel"><div class="panel-head"><h3>🏆 Твій результат</h3><span class="small">особистий</span></div><div class="stats">
+        <div class="stat"><strong id="score">0</strong><span>Набрано балів</span></div><div class="stat"><strong id="correct">0</strong><span>Правильних відповідей</span></div>
+        <div class="stat"><strong id="streak">0</strong><span>Серія правильних</span></div><div class="stat"><strong id="accuracy">0%</strong><span>Точність</span></div>
+      </div></section>
+      <section class="panel"><div class="panel-head"><h3>📚 Розділи математики</h3></div><div class="categories" id="categoryStats"></div></section>
+      <section class="panel"><div class="panel-head"><h3>✨ Порада лабораторії</h3></div><div class="tip"><strong>Пам'ятай:</strong> уважність — найкращий помічник у математиці. Якщо відповідь неправильна, прочитай пояснення та спробуй застосувати ідею в наступному завданні.</div></section>
+      <section class="panel"><div class="panel-head"><h3>🎀 Керування грою</h3></div><div class="tip"><button class="secondary" style="width:100%" id="restartBtn">↻ Почати спочатку</button><p style="margin-bottom:0">У грі 10 завдань. Результат оновлюється автоматично.</p></div></section>
+    </aside>
+  </div>
+</main>
+<footer>Новорічна математична лабораторія · Навчальна гра для учнів 10–11 класів</footer>
+<div class="modal" id="modal"><div class="modal-card"><div class="big">🏅</div><h2>Місію завершено!</h2><p id="finalText"></p><button class="primary" id="playAgain">Зіграти ще раз</button></div></div>
+<script>
+const bank = [
+ {c:"Алгебра",q:"Спрости вираз:  (a³ · a⁻⁵) / a⁻¹, де a ≠ 0.",a:["a⁻¹","a","a⁻³","a⁷"],k:0,h:"Під час множення степенів показники додаються, під час ділення — віднімаються.",e:"a³ · a⁻⁵ = a⁻², а a⁻² : a⁻¹ = a⁻¹."},
+ {c:"Функції",q:"Яка з функцій є парною?",a:["y = x³ + 1","y = x² − 4","y = 2ˣ","y = x + 2"],k:1,h:"Для парної функції виконується f(−x) = f(x).",e:"Функція y = x² − 4 парна, адже (−x)² − 4 = x² − 4."},
+ {c:"Тригонометрія",q:"Обчисли значення: sin 30° + cos 60°.",a:["0","1/2","1","√3"],k:2,h:"Згадай табличні значення синуса і косинуса кута 30° та 60°.",e:"sin 30° = 1/2 і cos 60° = 1/2. Сума дорівнює 1."},
+ {c:"Показникова функція",q:"Розв'яжи рівняння: 2ˣ = 16.",a:["2","3","4","8"],k:2,h:"Подай 16 як степінь числа 2.",e:"16 = 2⁴, тому x = 4."},
+ {c:"Логарифми",q:"Чому дорівнює log₂ 32?",a:["4","5","6","16"],k:1,h:"Потрібно знайти показник степеня, до якого треба піднести 2, щоб отримати 32.",e:"2⁵ = 32, отже log₂ 32 = 5."},
+ {c:"Похідна",q:"Знайди похідну функції f(x) = 3x² − 5x + 7.",a:["6x − 5","3x − 5","6x + 7","x² − 5"],k:0,h:"Похідна xⁿ дорівнює n·xⁿ⁻¹. Похідна сталої — нуль.",e:"(3x²)' = 6x, (−5x)' = −5, 7' = 0."},
+ {c:"Геометрія",q:"Знайди об'єм куба з ребром 3 см.",a:["9 см³","18 см³","27 см³","36 см³"],k:2,h:"Об'єм куба: V = a³.",e:"V = 3³ = 27 см³."},
+ {c:"Стереометрія",q:"Скільки граней має шестикутна призма?",a:["6","7","8","12"],k:2,h:"У n-кутної призми є n бічних граней і 2 основи.",e:"Шестикутна призма має 6 + 2 = 8 граней."},
+ {c:"Ймовірність",q:"У коробці 3 червоні та 2 сині кульки. Яка ймовірність навмання витягнути синю?",a:["1/5","2/5","3/5","1/2"],k:1,h:"Ймовірність = кількість сприятливих результатів / кількість усіх рівноймовірних результатів.",e:"Усього 5 кульок, синіх — 2. Ймовірність 2/5."},
+ {c:"Геометрія",q:"Площа круга радіуса 2 см дорівнює…",a:["2π см²","4π см²","8π см²","16π см²"],k:1,h:"Площа круга обчислюється за формулою S = πr².",e:"S = π · 2² = 4π см²."},
+ {c:"Алгебра",q:"Розв'яжи рівняння: x² − 9 = 0.",a:["x = 3","x = −3","x = ±3","x = 9"],k:2,h:"Це різниця квадратів: x² − 3² = 0.",e:"(x − 3)(x + 3) = 0, тому x = 3 або x = −3."},
+ {c:"Тригонометрія",q:"Яке значення має cos 0°?",a:["0","1/2","1","−1"],k:2,h:"Згадай одиничне коло: косинус — це абсциса відповідної точки.",e:"cos 0° = 1."},
+ {c:"Похідна",q:"У якій точці функція f(x) = x² має похідну, що дорівнює 6?",a:["x = 2","x = 3","x = 6","x = 12"],k:1,h:"Спочатку знайди f'(x), а потім прирівняй її до 6.",e:"f'(x) = 2x. 2x = 6, звідси x = 3."},
+ {c:"Логарифми",q:"Обчисли: log₃ 1.",a:["0","1","3","−1"],k:0,h:"Який показник степеня числа 3 дає результат 1?",e:"3⁰ = 1, тому log₃ 1 = 0."},
+ {c:"Ймовірність",q:"Кубик кидають один раз. Яка ймовірність випадання числа, більшого за 4?",a:["1/6","1/3","1/2","2/3"],k:1,h:"Сприятливі результати — 5 і 6. Усього можливих результатів — 6.",e:"P = 2/6 = 1/3."}
+];
+let questions=[], index=0, score=0, correct=0, streak=0, bestStreak=0, answered=false, gifts=0, history={};
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){questions=shuffle(bank).slice(0,10);index=0;score=0;correct=0;streak=0;bestStreak=0;gifts=0;answered=false;history={};$('modal').classList.remove('show');render();updateStats()}
+function render(){
+ const q=questions[index];answered=false;
+ $('categoryTag').textContent=q.c.toUpperCase();$('questionNum').textContent=`Завдання ${index+1} із ${questions.length}`;$('questionText').textContent=q.q;$('feedback').textContent="Обери правильну відповідь. У тебе все вийде!";
+ $('answers').innerHTML='';
+ q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+') '+v;b.onclick=()=>choose(i);$('answers').appendChild(b)});
+ $('nextBtn').disabled=true;$('nextBtn').textContent=index===questions.length-1?'Підсумок місії 🏁':'Наступне завдання →';
+ $('hintBtn').disabled=false;
+}
+function choose(i){
+ if(answered)return;answered=true;const q=questions[index];const btns=[...document.querySelectorAll('.answer')];
+ btns.forEach((b,j)=>{b.disabled=true;if(j===q.k)b.classList.add('correct');if(j===i&&i!==q.k)b.classList.add('wrong')});
+ if(i===q.k){score+=10;correct++;streak++;bestStreak=Math.max(streak,bestStreak);gifts++;$('feedback').innerHTML='🎉 <b style="color:var(--mint)">Правильно!</b> '+q.e}
+ else{streak=0;$('feedback').innerHTML='❄ <b style="color:var(--pink)">Цього разу не зовсім так.</b> '+q.e}
+ history[q.c]=(history[q.c]||0)+(i===q.k?1:0);$('nextBtn').disabled=false;$('hintBtn').disabled=true;updateStats();
+}
+function updateStats(){
+ $('score').textContent=score;$('scoreTop').textContent=score;$('correct').textContent=correct;$('streak').textContent=streak;$('accuracy').textContent=(index+(answered?1:0)===0?0:Math.round(correct/(index+(answered?1:0))*100))+'%';$('giftsTop').textContent=gifts;
+ const pct=Math.min(100,correct*10);$('progressBar').style.width=pct+'%';$('progressText').textContent=`${correct} / 10 зірок`;
+ const lv=correct>=8?'Майстер зимової математики':correct>=5?'Помічник лабораторії':'Дослідник';$('levelLabel').textContent='Рівень · '+lv;
+ $('ornaments').innerHTML=Array.from({length:Math.min(10,3+gifts)},(_,i)=>`<span>${['🔴','🟡','🔵','🟣','🟢','💖','⭐','🧡','💎','🎁'][i]}</span>`).join('');
+ const cats=[...new Set(bank.map(q=>q.c))];$('categoryStats').innerHTML=cats.map(c=>`<div class="cat"><span>${c}</span><b>${history[c]||0} ✦</b></div>`).join('');
+}
+$('nextBtn').onclick=()=>{if(index<questions.length-1){index++;render();updateStats()}else finish()};
+$('hintBtn').onclick=()=>{$('feedback').textContent='💡 Підказка: '+questions[index].h;$('hintBtn').disabled=true};
+function finish(){
+ $('finalText').textContent=`Твій результат: ${score} балів із 100. Правильних відповідей: ${correct} із 10. ${correct>=8?'Чудова робота! Ти справжній майстер математичної лабораторії!':correct>=5?'Гарний результат! Ще трохи практики — і буде математичний тріумф!':'Дякуємо за участь! Кожне завдання — це крок до нових математичних відкриттів.'}`;
+ $('modal').classList.add('show');
+}
+$('restartBtn').onclick=start;$('playAgain').onclick=start;
+const snow=$('snow');for(let i=0;i<55;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+start();
+</script>
+</body>
+</html>
